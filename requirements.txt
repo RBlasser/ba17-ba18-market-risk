@@ -1,0 +1,5 @@
+# Dependencias para el Motor de Riesgo de Mercado SBP (BA17 / BA18) y UI Local
+streamlit>=1.30.0
+pandas>=2.0.0
+openpyxl>=3.1.0
+
