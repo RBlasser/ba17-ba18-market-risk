@@ -1,8 +1,6 @@
 {
   "extraPaths": [
     "local-dev",
-    "local-ui",
-    "C:/Users/rblasser/OneDrive - Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/local-dev",
-    "C:/Users/rblasser/OneDrive - Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/local-ui"
+    "local-ui"
   ]
 }

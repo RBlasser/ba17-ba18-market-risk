@@ -97,7 +97,7 @@ $$DV01 = \frac{\Delta PV}{0.0001}$$
 
 ### 2.7. Requerimiento Consolidado y Activos Ponderados por Riesgo (RWA)
 $$K_{\text{total}} = K_{\text{RF}} + K_{\text{CS}} + K_{\text{EQ}} + K_{\text{FX}}$$
-$$\text{RWA} = \frac{K_{\text{total}}}{\text{MIN\_CAPITAL\_COEFFICIENT}} = \frac{K_{\text{total}}}{0.08}$$
+$$\text{RWA} = \frac{K_{\text{total}}}{\text{COEF}_{\text{MIN}}} = \frac{K_{\text{total}}}{0.08}$$
 
 ---
 
@@ -131,15 +131,15 @@ local-dev/
 
 | Archivo / Clase | Responsabilidad Principal | Métodos Clave |
 |---|---|---|
-| [`constants.py`](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/local-dev/market_risk/constants.py) | Almacena parámetros estáticos normativos del Acuerdo 003-2018 | `STANDARD_VERTICES`, `RISK_FREE_WEIGHTS`, `CREDIT_SPREAD_CATEGORY_WEIGHTS`, `EQUITY_CATEGORY_WEIGHTS`, `MIN_CAPITAL_COEFFICIENT` |
-| [`models.py`](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/local-dev/market_risk/models.py) | Definición tipada de entidades financieras (`dataclasses`) | `BondPosition`, `VertexSensitivity`, `CashFlow`, `EquityPosition`, `FXPosition`, `CapitalRequirementResult` |
-| [`cashflow.py`](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/local-dev/market_risk/cashflow.py) | Asignación matemática de flujos a vértices vecinos | `find_vertex_bounds()`, `map_amount_to_vertices()` |
-| [`cashflow_engine.py`](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/local-dev/market_risk/cashflow_engine.py) | Pricing financiero, interpolación de curvas y cálculo DV01 ante shock +1 pb | `BondCashFlowPricer.calculate_dv01_for_mapped_flow()`, `compute_bond_sensitivities_from_schedule()` |
-| [`engines/risk_free.py`](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/local-dev/market_risk/engines/risk_free.py) | Cálculo matricial del riesgo de tasa de interés | `calculate_vertex_correlation()`, `calculate_capital_for_scenario()`, `compute()` |
-| [`engines/credit_spread.py`](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/local-dev/market_risk/engines/credit_spread.py) | Cálculo matricial del riesgo de crédito por emisor y vértice | `calculate_capital_for_scenario()`, `compute()` |
-| [`engines/equity.py`](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/local-dev/market_risk/engines/equity.py) | Evaluación de volatilidad y exclusión de fondos privados | `get_risk_weight()`, `compute()` |
-| [`engines/fx.py`](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/local-dev/market_risk/engines/fx.py) | Requerimiento de capital por divisas distintas al USD/PAB | `compute()` |
-| [`calculator.py`](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/local-dev/market_risk/calculator.py) | Orquestador maestro que ejecuta todos los motores y computa RWA | `MarketRiskCalculator.calculate()` |
+| [`constants.py`](market_risk/constants.py) | Almacena parámetros estáticos normativos del Acuerdo 003-2018 | `STANDARD_VERTICES`, `RISK_FREE_WEIGHTS`, `CREDIT_SPREAD_CATEGORY_WEIGHTS`, `EQUITY_CATEGORY_WEIGHTS`, `MIN_CAPITAL_COEFFICIENT` |
+| [`models.py`](market_risk/models.py) | Definición tipada de entidades financieras (`dataclasses`) | `BondPosition`, `VertexSensitivity`, `CashFlow`, `EquityPosition`, `FXPosition`, `CapitalRequirementResult` |
+| [`cashflow.py`](market_risk/cashflow.py) | Asignación matemática de flujos a vértices vecinos | `find_vertex_bounds()`, `map_amount_to_vertices()` |
+| [`cashflow_engine.py`](market_risk/cashflow_engine.py) | Pricing financiero, interpolación de curvas y cálculo DV01 ante shock +1 pb | `BondCashFlowPricer.calculate_dv01_for_mapped_flow()`, `compute_bond_sensitivities_from_schedule()` |
+| [`engines/risk_free.py`](market_risk/engines/risk_free.py) | Cálculo matricial del riesgo de tasa de interés | `calculate_vertex_correlation()`, `calculate_capital_for_scenario()`, `compute()` |
+| [`engines/credit_spread.py`](market_risk/engines/credit_spread.py) | Cálculo matricial del riesgo de crédito por emisor y vértice | `calculate_capital_for_scenario()`, `compute()` |
+| [`engines/equity.py`](market_risk/engines/equity.py) | Evaluación de volatilidad y exclusión de fondos privados | `get_risk_weight()`, `compute()` |
+| [`engines/fx.py`](market_risk/engines/fx.py) | Requerimiento de capital por divisas distintas al USD/PAB | `compute()` |
+| [`calculator.py`](market_risk/calculator.py) | Orquestador maestro que ejecuta todos los motores y computa RWA | `MarketRiskCalculator.calculate()` |
 
 ---
 
@@ -189,7 +189,7 @@ python test_junio_2026.py
 Si necesitas modificar la lógica o ajustar el motor por cambios regulatorios, sigue estos pasos:
 
 ### 5.1. Actualizar Ponderadores o Categorías Normativas
-Edita [`market_risk/constants.py`](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/local-dev/market_risk/constants.py):
+Edita [`market_risk/constants.py`](market_risk/constants.py):
 - **Cambio en ponderadores de tasa libre de riesgo:** Modifica el diccionario `RISK_FREE_WEIGHTS`.
 - **Nuevas ponderaciones por calificación crediticia:** Ajusta `CREDIT_SPREAD_CATEGORY_WEIGHTS` (categorías 1 a 16).
 - **Ajuste en bandas de volatilidad accionaria:** Edita `EQUITY_CATEGORY_WEIGHTS`.
@@ -240,7 +240,7 @@ Edita [`market_risk/constants.py`](file:///C:/Users/rblasser/OneDrive%20-%20Lati
    ```python
    excel_path = CURRENT_DIR.parent / "working_paper" / "septiembre-2026" / "2.2 Req de Capital - Bonos.xlsx"
    ```
-4. Agrega el nuevo corte a la función `run_global_regression()` en [`test_regression_marzo_junio.py`](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/local-dev/test_regression_marzo_junio.py) para asegurar que futuras modificaciones no rompan los cortes históricos.
+4. Agrega el nuevo corte a la función `run_global_regression()` en [`test_regression_marzo_junio.py`](test_regression_marzo_junio.py) para asegurar que futuras modificaciones no rompan los cortes históricos.
 
 ### 5.4. Reglas Críticas de Negocio y Errores Comunes
 > [!IMPORTANT]

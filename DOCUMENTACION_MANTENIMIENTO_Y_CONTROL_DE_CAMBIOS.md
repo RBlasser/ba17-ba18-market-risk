@@ -5,10 +5,10 @@
 | Atributo | Valor |
 |---|---|
 | **Sistema** | Motor Cuantitativo de Riesgo de Mercado y UI Regulatoria (`BA17_BA18`) |
-| **Versión del Documento** | `v2.2` |
-| **Fecha y Hora de Actualización** | `2026-11-26 12:40` |
+| **Versión del Documento** | `v2.3` |
+| **Fecha y Hora de Actualización** | `2026-11-26 13:17` |
 | **Marco Normativo** | Acuerdo No. 003-2018 de la SBP (compilado con Acuerdo No. 06-2019 y Guía Técnica) |
-| **Ubicación del Repositorio** | `PRIVAL_ATOMOS/BA17_BA18/` (`local-dev/` + `local-ui/`) |
+| **Ubicación del Repositorio** | `ba17-ba18-market-risk/` (`local-dev/` + `local-ui/`) |
 | **Estado General** | **Motor Matemático:** Validado (100% paridad vs. Excel oficiales SBP, cero fallbacks) \| **Exportadores BA17/BA18:** Pendientes de remediación estructural (`CR-001` a `CR-004`) |
 
 ### 1.1. Historial de Control de Cambios Ejecutados (`v1.0` – `v1.7`)
@@ -28,6 +28,7 @@
 | **v2.0** | `2026-11-20 11:40` | `constants.py`, `models.py`, `cashflow_engine.py`, `exporters.py`, `5_Reportes_Regulatorios.py`, `local-ui/insumos/*.csv` | **Remediación estructural `CR-004` (inversión `BA17`/`BA18`, `5` y `66` columnas) y corte `20260930`:** (1) Corrección de `FECHA_CIERRE` a `20260930` en insumos; (2) Incorporación de `CREDIT_SPREAD_SB102_MAP` y catálogos `SB101`/`SB69`/`SB105` en `constants.py`; (3) Persistencia de `mapped_flow_amount`, `signed_dv01_rf` y `signed_dv01_cs` en `VertexSensitivity`; (4) Reconstrucción de `exporters.py` (`generate_ba17_excel` 5 cols y `generate_ba18_excel` 66 cols exactas contra `BAN18 - HT - Sep26.xls`, fecha de corte `analysis_date`, Fail-Fast en parámetros institucionales) y corrección de inversión + extensión `.xlsx` en `5_Reportes_Regulatorios.py`. | Paridad exacta `66/66` columnas `BA18` y `5/5` columnas `BA17`, 4 pruebas Fail-Fast aprobadas y regresión multi-corte (`0` regresiones). |
 | **v2.1** | `2026-11-20 15:27` | `constants.py`, `exporters.py`, `5_Reportes_Regulatorios.py`, `DOCUMENTACION_MANTENIMIENTO_Y_CONTROL_DE_CAMBIOS.md` | **Regla determinística `SB100 -> SB101` (`101`) y titularizaciones (`999`/`NA`):** Incorporación del catálogo `SB100_TO_SB101` en `constants.py` y resolución determinística en `_resolve_bond_sb101()` (`exporters.py`) con validación Fail-Fast contra `VALID_SB101_CODES` (cerrando cols. `04`, `14` y `15` de `BA18` para bonos estándar). | Validado en memoria (`BA18` cols. `04='101'`, `14='999'`, `15='NA'`) + pruebas Fail-Fast + regresión `test_fail_fast_and_septiembre.py` (`0` regresiones). |
 | **v2.2** | `2026-11-26 12:40` | `ba17-ba18-market-risk/*` (`.gitignore`, `README.md`, `local-dev/fixtures/historical_benchmarks.json`, `test_*.py`) | **Empaquetado autocontenido para repositorio de desarrollo:** Aislamiento exclusivo de backend (`local-dev`) y frontend (`local-ui`) en `BA17_BA18/ba17-ba18-market-risk/`, extracción de vectores reales validados a `fixtures/historical_benchmarks.json` (eliminando dependencia de `working_paper/`) y limpieza de duplicados en raíz. | Aprobadas 4/4 suites autocontenidas + validación `BA17`/`BA18` y arranque de Streamlit sin dependencias externas. |
+| **v2.3** | `2026-11-26 13:17` | `pyrightconfig.json`, `local-ui/pyrightconfig.json`, `DOCUMENTACION_MANTENIMIENTO_Y_CONTROL_DE_CAMBIOS.md`, `local-dev/README.md` | **Portabilidad y saneamiento KaTeX:** Eliminación de rutas absolutas personales en `pyrightconfig.json` y enlaces Markdown, reemplazándolas por rutas relativas del repositorio; corrección de subíndices en bloques KaTeX (`\text{RWA}_{\text{USD}}`). | Verificado con búsqueda global (`0` rutas personales y `0` guiones bajos dentro de `\text{...}`). |
 
 ### 1.2. Procedimiento Estándar de Control de Cambios (SOP para Mantenimiento)
 
@@ -183,7 +184,7 @@ Para cada multiplicador $m \in \{1.25,\ 1.00,\ 0.75\}$ (`CORRELATION_SCENARIO_FA
 
 De acuerdo con el Art. 15 del Acuerdo No. 003-2018 (coeficiente mínimo de capital `COEF_CAPITAL = 0.08`):
 
-$$\text{RWA\_USD} = \frac{\text{CAPITAL\_USD}}{\text{COEF\_CAPITAL}} = \frac{\text{CAPITAL\_USD}}{0.08} = 12.50 \times \text{CAPITAL\_USD}$$
+$$\text{RWA}_{\text{USD}} = \frac{\text{CAPITAL}_{\text{USD}}}{\text{COEF}_{\text{CAPITAL}}} = \frac{\text{CAPITAL}_{\text{USD}}}{0.08} = 12.50 \times \text{CAPITAL}_{\text{USD}}$$
 
 Por lo tanto:
 - `CAPITAL_USD / RWA_USD` = **`0.08`** (`8%`).
@@ -224,7 +225,7 @@ En `03_Libre_Riesgo` y `04_Riesgo_Credit_Spread`, los valores de columnas consol
 ### 4.1. Dictamen de Validación
 
 1. **Motor matemático (`local-dev/market_risk`):** **CONFORME.** Replica exactamente las fórmulas del Acuerdo No. 003-2018 y concilia al centavo con los papeles de trabajo de Riesgos en `marzo-2026` (`$132,605.85`) y `junio-2026` (`$388,923.16`).
-2. **Exportadores actuales (`local-ui/modules/exporters.py` y `pages/5_Reportes_Regulatorios.py`):** **NO CONFORMES** para envío regulatorio directo a la SBP. Presentan **5 brechas estructurales críticas** respecto a [Estructura_Requerimiento de capital Riesgo de Mercado (BA17 Y BA18).xlsx](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/working_paper/marzo-2026/Estructura_Requerimiento%20de%20capital%20Riesgo%20de%20Mercado%20(BA17%20Y%20BA18).xlsx), [BAN17 - HT - Mar26.xlsx](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/working_paper/marzo-2026/BAN17%20-%20HT%20-%20Mar26.xlsx) y [BAN18 - HT - Mar26.xls](file:///C:/Users/rblasser/OneDrive%20-%20Latinex/Escritorio/PROJECTS/PRIVAL_ATOMOS/BA17_BA18/working_paper/marzo-2026/BAN18%20-%20HT%20-%20Mar26.xls).
+2. **Exportadores actuales (`local-ui/modules/exporters.py` y `pages/5_Reportes_Regulatorios.py`):** **NO CONFORMES** para envío regulatorio directo a la SBP. Presentan **5 brechas estructurales críticas** respecto a los formatos oficiales de referencia (`Estructura_Requerimiento de capital Riesgo de Mercado (BA17 Y BA18).xlsx`, `BAN17 - HT - Mar26.xlsx` y `BAN18 - HT - Mar26.xls`).
 
 ### 4.2. Matriz de Brechas Detectadas
 
