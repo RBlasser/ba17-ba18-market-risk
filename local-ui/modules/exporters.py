@@ -63,7 +63,7 @@ def generate_ba17_excel(
     tipos_empresa: Sequence[str],
     fx_rubro: str,
 ) -> bytes:
-    """Genera el binario Excel del reporte BA17 (Resumen por Rubros SB100 — 5 columnas oficiales)."""
+    """Genera el binario Excel del reporte BA17 (Resumen por Rubros SB100: 5 columnas oficiales)."""
     if calc_result is None:
         raise ValueError("FILOSOFÍA FAIL-FAST: calc_result es obligatorio para generar BA17.")
     if coef_capital <= 0:
@@ -144,7 +144,7 @@ def generate_ba18_excel(
     tipo_empresa: str,
     df_bonds: Optional[pd.DataFrame] = None,
 ) -> bytes:
-    """Genera el binario Excel del reporte BA18 (Auxiliar Detallado por Instrumento — 66 columnas oficiales)."""
+    """Genera el binario Excel del reporte BA18 (Auxiliar Detallado por Instrumento: 66 columnas oficiales)."""
     if not bonds:
         raise ValueError("FILOSOFÍA FAIL-FAST: No existen posiciones de bonos calculadas para generar BA18.")
 

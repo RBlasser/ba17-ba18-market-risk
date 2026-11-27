@@ -11,7 +11,7 @@ El subproyecto `local-dev` contiene la **implementación de referencia en Python
 
 ### Objetivos Clave de esta Capa:
 1. **Autonomía y Reproducibilidad Local:** Ejecución 100% desconectada sin dependencias obligatorias de bases de datos externas o Snowflake.
-2. **Fidelidad Cuantitativa Exacta (100% Match):** Replica al centavo los cálculos de los papeles de trabajo de auditoría de la SBP (`working_paper/marzo-2026`, `working_paper/junio-2026`, etc.).
+2. **Fidelidad Cuantitativa Exacta (100% Match):** Replica los cálculos normativos del Acuerdo No. 003-2018 SBP sobre vectores históricos validados (`fixtures/historical_benchmarks.json`).
 3. **Generalización Paramétrica:** Libre de contratos hardcodeados; el motor opera dinámicamente con cualquier cronograma de flujos, curva cupón cero, categoría crediticia o escenario de correlación.
 4. **Núcleo de Cálculo para Átomos Regulatorios:**
    - **BA17 (Átomo SB100):** Reporte analítico posición a posición (67 campos), cálculo de sensibilidades delta DV01 en 11 vértices y cargos por emisor.
@@ -145,7 +145,7 @@ local-dev/
 
 ## 4. Suite de Pruebas y Benchmarking de Auditoría
 
-El repositorio incluye pruebas automatizadas que contrastan el motor Python con los libros Excel de auditoría de la SBP (`working_paper/`).
+El repositorio incluye pruebas automatizadas que validan el motor Python contra los vectores históricos de referencia (`fixtures/historical_benchmarks.json`).
 
 ### 4.1. Ejecutar las Pruebas
 
@@ -233,14 +233,9 @@ Edita [`market_risk/constants.py`](market_risk/constants.py):
    )
    ```
 
-### 5.3. Agregar un Nuevo Corte Trimestral (Ejemplo: Septiembre 2026)
-1. Coloca los archivos de trabajo en `working_paper/septiembre-2026/`.
-2. Duplica `test_junio_2026.py` como `test_septiembre_2026.py`.
-3. Apunta la ruta del libro de Excel a:
-   ```python
-   excel_path = CURRENT_DIR.parent / "working_paper" / "septiembre-2026" / "2.2 Req de Capital - Bonos.xlsx"
-   ```
-4. Agrega el nuevo corte a la función `run_global_regression()` en [`test_regression_marzo_junio.py`](test_regression_marzo_junio.py) para asegurar que futuras modificaciones no rompan los cortes históricos.
+### 5.3. Agregar un Nuevo Corte Trimestral
+1. Incorpora los vectores de sensibilidad del corte en `fixtures/historical_benchmarks.json`.
+2. Agrega las aserciones del nuevo corte en [`test_fail_fast_and_septiembre.py`](test_fail_fast_and_septiembre.py) o [`test_regression_marzo_junio.py`](test_regression_marzo_junio.py) para asegurar que futuras modificaciones no rompan los cortes históricos.
 
 ### 5.4. Reglas Críticas de Negocio y Errores Comunes
 > [!IMPORTANT]

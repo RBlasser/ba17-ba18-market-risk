@@ -14,7 +14,8 @@ env/
 .DS_Store
 Thumbs.db
 
-# Salidas locales generadas en ejecucion
+# Salidas locales y documentacion interna no publica
 local-ui/traces/*
 !local-ui/traces/.gitkeep
 *.log
+DOCUMENTACION_MANTENIMIENTO_Y_CONTROL_DE_CAMBIOS.md

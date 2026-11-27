@@ -57,7 +57,7 @@ with st.sidebar:
 
 # Área Principal de Bienvenida
 st.title("Sistema de Requerimientos de Capital por Riesgo de Mercado")
-st.subheader("Superintendencia de Bancos de Panamá — Acuerdo No. 003-2018")
+st.subheader("Superintendencia de Bancos de Panamá: Acuerdo No. 003-2018")
 
 st.markdown(
     """

@@ -546,7 +546,7 @@ def _build_definitions_trace() -> pd.DataFrame:
             {
                 "PESTANA_EVIDENCIA": "03_Libre_Riesgo",
                 "COLUMNA": "PONDERADOR_SBP",
-                "DESCRIPCION": "Ponderador de riesgo regulatorio (en decimal) asignado por el Acuerdo No. 003-2018 a cada vértice (desde 0.0240 en 0.25Y hasta 0.0150 en 5Y–30Y).",
+                "DESCRIPCION": "Ponderador de riesgo regulatorio (en decimal) asignado por el Acuerdo No. 003-2018 a cada vértice (desde 0.0240 en 0.25Y hasta 0.0150 en 5Y-30Y).",
                 "FORMULA_MATEMATICA_CONCEPTUAL": "p_v = Tabla_Ponderadores_RF_SBP(v)",
             },
             {

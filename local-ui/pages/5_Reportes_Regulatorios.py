@@ -91,7 +91,7 @@ except ValueError as err:
     st.stop()
 
 with col1:
-    st.subheader("Reporte BA17 (Resumen por Rubros — 5 Columnas)")
+    st.subheader("Reporte BA17 (Resumen por Rubros: 5 Columnas)")
     st.write(
         "Resumen por rubros `SB100` (`100100`, `100210`, `110000`, FX y `400000` RWA) "
         "por cada tipo de empresa seleccionado."
@@ -105,10 +105,10 @@ with col1:
     )
 
 with col2:
-    st.subheader("Reporte BA18 (Auxiliar Detallado — 66 Columnas)")
+    st.subheader("Reporte BA18 (Auxiliar Detallado: 66 Columnas)")
     st.write(
-        "Detalle por instrumento con flujos por vértice (`18–28`), `SLR` con signo (`29–39`), "
-        "`SDR` con signo (`40–50`) y nominal (`55`)."
+        "Detalle por instrumento con flujos por vértice (`18-28`), `SLR` con signo (`29-39`), "
+        "`SDR` con signo (`40-50`) y nominal (`55`)."
     )
     st.download_button(
         label=f"Descargar BAN18 - HT - {fecha_tag}.xlsx",
