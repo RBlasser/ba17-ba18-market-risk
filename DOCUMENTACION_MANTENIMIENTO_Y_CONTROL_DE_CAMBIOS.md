@@ -5,8 +5,8 @@
 | Atributo | Valor |
 |---|---|
 | **Sistema** | Motor Cuantitativo de Riesgo de Mercado y UI Regulatoria (`BA17_BA18`) |
-| **Versión del Documento** | `v2.3` |
-| **Fecha y Hora de Actualización** | `2026-11-26 13:17` |
+| **Versión del Documento** | `v2.4` |
+| **Fecha y Hora de Actualización** | `2026-11-27 09:07` |
 | **Marco Normativo** | Acuerdo No. 003-2018 de la SBP (compilado con Acuerdo No. 06-2019 y Guía Técnica) |
 | **Ubicación del Repositorio** | `ba17-ba18-market-risk/` (`local-dev/` + `local-ui/`) |
 | **Estado General** | **Motor Matemático:** Validado (100% paridad vs. Excel oficiales SBP, cero fallbacks) \| **Exportadores BA17/BA18:** Pendientes de remediación estructural (`CR-001` a `CR-004`) |
@@ -29,6 +29,7 @@
 | **v2.1** | `2026-11-20 15:27` | `constants.py`, `exporters.py`, `5_Reportes_Regulatorios.py`, `DOCUMENTACION_MANTENIMIENTO_Y_CONTROL_DE_CAMBIOS.md` | **Regla determinística `SB100 -> SB101` (`101`) y titularizaciones (`999`/`NA`):** Incorporación del catálogo `SB100_TO_SB101` en `constants.py` y resolución determinística en `_resolve_bond_sb101()` (`exporters.py`) con validación Fail-Fast contra `VALID_SB101_CODES` (cerrando cols. `04`, `14` y `15` de `BA18` para bonos estándar). | Validado en memoria (`BA18` cols. `04='101'`, `14='999'`, `15='NA'`) + pruebas Fail-Fast + regresión `test_fail_fast_and_septiembre.py` (`0` regresiones). |
 | **v2.2** | `2026-11-26 12:40` | `ba17-ba18-market-risk/*` (`.gitignore`, `README.md`, `local-dev/fixtures/historical_benchmarks.json`, `test_*.py`) | **Empaquetado autocontenido para repositorio de desarrollo:** Aislamiento exclusivo de backend (`local-dev`) y frontend (`local-ui`) en `BA17_BA18/ba17-ba18-market-risk/`, extracción de vectores reales validados a `fixtures/historical_benchmarks.json` (eliminando dependencia de `working_paper/`) y limpieza de duplicados en raíz. | Aprobadas 4/4 suites autocontenidas + validación `BA17`/`BA18` y arranque de Streamlit sin dependencias externas. |
 | **v2.3** | `2026-11-26 13:17` | `pyrightconfig.json`, `local-ui/pyrightconfig.json`, `DOCUMENTACION_MANTENIMIENTO_Y_CONTROL_DE_CAMBIOS.md`, `local-dev/README.md` | **Portabilidad y saneamiento KaTeX:** Eliminación de rutas absolutas personales en `pyrightconfig.json` y enlaces Markdown, reemplazándolas por rutas relativas del repositorio; corrección de subíndices en bloques KaTeX (`\text{RWA}_{\text{USD}}`). | Verificado con búsqueda global (`0` rutas personales y `0` guiones bajos dentro de `\text{...}`). |
+| **v2.4** | `2026-11-27 09:07` | `sandbox/explorar_calculadora.py`, `DOCUMENTACION_MANTENIMIENTO_Y_CONTROL_DE_CAMBIOS.md` | **Script sandbox por bloques:** Creación de `sandbox/explorar_calculadora.py` en la raíz del proyecto para demostrar carga real de insumos, motores individuales, cálculo consolidado, trazabilidad y exportación `BA17`/`BA18` por bloques (`# %%`) sin `if __name__ == "__main__"`, sin mock data ni fallbacks. | Ejecutado `python sandbox/explorar_calculadora.py` con salida limpia (`$88,475.22` Capital / `$1,105,940.23` RWA). |
 
 ### 1.2. Procedimiento Estándar de Control de Cambios (SOP para Mantenimiento)
 
